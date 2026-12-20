@@ -1,0 +1,17 @@
+dist/
+node_modules/
+*.csv
+*.tsv
+*.ics
+.env*
+*.zip
+.DS_Store
+
+# Local tooling and Cloudflare credentials
+.wrangler/
+.dev.vars*
+*.pem
+*.key
+*.log
+playwright-report/
+test-results/
