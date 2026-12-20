@@ -1,0 +1,80 @@
+<div id="homePage" data-subguard-home="1">
+  <header class="web-head">
+    <div class="web-width split">
+      <a class="brand" href="#home" aria-label="SubGuard home"><!--WEBMARK--><strong>SubGuard</strong><small>LKNZMZD</small></a>
+      <div class="web-links"><a href="#tools">Tools</a><a href="#setup">Installation</a><a href="#faq">FAQ</a><a href="#privacy-info">Privacy</a></div>
+      <button class="launch" data-sg-open="dashboard">Open dashboard <i data-icon="external"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="web-width hero-grid">
+        <div class="intro">
+          <div class="overline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#ed4939" d="M2 6a11.5 11.5 0 0 1 20-1H12a7 7 0 0 0-5.8 3.8Z"/><path fill="#f7b910" d="M12 5h10a11.5 11.5 0 0 1-9 18l5-9a7 7 0 0 0-6-9Z"/><path fill="#24a364" d="M2 6l5 9a6 6 0 0 0 9 2l-3 6C3 24-3 14 2 6Z"/><circle cx="12" cy="12" r="5.6" fill="#4385ed" stroke="white" stroke-width="1.5"/></svg> Chrome extension <span>v{{VERSION}}</span></div>
+          <h1>Know what renews.<br><em>Decide what stays.</em></h1>
+          <p>Spot recurring charges, free trials and cancellation dates on confirmation pages. Check what you actually paid with MoneyGuard.</p>
+          <div class="web-actions"><a class="cta" href="#setup"><i data-icon="download"></i>Get SubGuard</a><a class="cta secondary" href="#demo"><i data-icon="play"></i>Try live demo</a></div>
+          <div class="web-note"><i data-icon="lock"></i>Plans stay in your browser. No account needed.</div>
+        </div>
+        <div class="art" aria-label="Example subscriptions">
+          <div class="art-grid"></div>
+          <div class="specimen">
+            <div class="spec-head">
+              <!--WEBWAVES-->
+              <div class="split"><span>Monthly estimate</span><span class="sample">Sample data</span></div>
+              <strong>€49.97</strong>
+              <div class="smallprice">4 active plans &nbsp;·&nbsp; 2 free trials</div>
+            </div>
+            <div class="mini-list">
+              <div class="split"><h3>Coming up</h3><i data-icon="calendar"></i></div>
+              <div class="sample-row"><span class="logo c2"><i data-icon="planet"></i></span><div>Orbit Pro<small>Free trial</small></div><b>€14.99<small>after trial</small></b></div>
+              <div class="sample-row"><span class="logo c1"><i data-icon="box"></i></span><div>Cloudnest<small>Monthly</small></div><b>€9.99</b></div>
+              <div class="sample-row"><span class="logo c0"><i data-icon="reel"></i></span><div>Frame Studio<small>Yearly</small></div><b>€239.88</b></div>
+            </div>
+          </div>
+          <a class="remind" href="#demo" aria-label="Explore the Orbit Pro example in the demo"><span class="web-tile"><i data-icon="bell"></i></span><div>Orbit Pro <small>Cancel by <b id="cutoff">the deadline</b></small></div><strong>In 2 days</strong></a>
+        </div>
+      </div>
+    </section>
+    <section class="web-width tools" id="tools">
+      <div class="split tools-head"><h2>Open your tools</h2><span id="connected" class="connection"><i data-icon="lock"></i><span id="connection-text">Requires the Chrome extension</span></span></div>
+      <div class="tool-grid">
+        <button data-sg-open="dashboard"><span class="web-tile"><i data-icon="grid"></i></span><strong>Dashboard</strong><span>Review renewals and costs.</span><i data-icon="arrow"></i></button>
+        <button data-sg-open="scan"><span class="web-tile"><i data-icon="scan"></i></span><strong>Scan text</strong><span>Paste a confirmation privately.</span><i data-icon="arrow"></i></button>
+        <button data-sg-open="add"><span class="web-tile"><i data-icon="plus"></i></span><strong>Add a plan</strong><span>Enter a price and key dates.</span><i data-icon="arrow"></i></button>
+        <button data-sg-open="moneyguard"><span class="web-tile"><i data-icon="wallet"></i></span><strong>MoneyGuard</strong><span>Match plans to bank debits.</span><i data-icon="arrow"></i></button>
+      </div>
+      <div class="tool-foot">Want to explore first? <a href="#money-demo">Try MoneyGuard with sample data <i data-icon="arrow"></i></a></div>
+    </section>
+    <section id="setup">
+      <div class="web-width">
+        <div class="split setup-heading"><div><h2>Install SubGuard in Chrome</h2><p>Desktop Chrome 120+ · Unpacked extension · v{{VERSION}}</p></div><a class="cta" href="{{DOWNLOAD}}" download="{{FILENAME}}"><i data-icon="download"></i>Download Chrome ZIP</a></div>
+        <ol class="steps">
+          <li><b>Extract the ZIP</b><p>Move the extracted folder to a permanent location. Keep all files together.</p></li>
+          <li><b>Open Extensions</b><p>Paste this address into Chrome and turn on <strong>Developer mode</strong>.</p><button id="copy-address" aria-label="Copy Chrome extensions address"><code>chrome://extensions</code><i data-icon="copy"></i></button></li>
+          <li><b>Load the folder</b><p>Choose <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>. Allow access on the SubGuard site and reload this page.</p></li>
+        </ol>
+        <div class="reload-row"><button id="reload"><i data-icon="reset"></i>Reload website</button><span>On a confirmation page, use the toolbar icon and choose <strong>Scan current page</strong>.</span></div>
+      </div>
+    </section>
+    <section class="web-width questions" id="faq">
+      <div><h2>Help &amp; privacy</h2><p>SubGuard works locally. You choose which plans to keep.</p><a href="#demo">Explore the demo <i data-icon="arrow"></i></a></div>
+      <div class="answers">
+        <details id="privacy-info"><summary>What can the website see?</summary><p>The website sees whether the extension’s launch buttons are available. It cannot retrieve saved plans, page text or statements. Cloudflare serves the public files and receives ordinary web requests, including your IP address. This page uses no analytics or tracking cookies.</p><p>The extension saves reviewed plans in your Chrome profile. Statement imports stay in the dashboard tab until cleared or reloaded. You can remove a saved plan from the editor. Calendar exports are separate files.</p></details>
+        <details><summary>Why did a button show installation steps?</summary><p>The buttons open the extension only on {{ORIGIN}} in the same Chrome profile. Install or update to v{{VERSION}}, allow access on this site and reload. Preview addresses and offline copies support the demo and download only.</p></details>
+        <details><summary>Which confirmations can I scan?</summary><p>Use the toolbar button on a regular web page with one English or German subscription confirmation. The scanner looks for visible terms and dates. If it misses a field, enter the value yourself. Check the original terms, especially the cutoff time and time zone.</p></details>
+        <details><summary>Will SubGuard cancel a subscription?</summary><p>No. Cancel directly with the provider. The badge counts plans with dates from today through the next three days. Export a saved date to your calendar if you want an alert. Update saved dates after a renewal.</p></details>
+        <details><summary>How does MoneyGuard compare charges?</summary><p>In the extension, review a CSV or TSV statement and approve its rows. MoneyGuard compares the latest debit with the same merchant name and currency. Check possible matches yourself. It never signs into a bank or initiates a payment.</p></details>
+        <details><summary>How do I upgrade from v1.0?</summary><p>Keep the original unpacked folder path and Chrome profile. Back up the program folder, replace its contents with the new files, then use Reload on the extension card. Review any new site permission. Removing the extension may erase local records.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="web-width web-end split"><a class="brand" href="#home"><svg class="glyph" aria-hidden="true"><use href="#i-grid"/></svg><strong>SubGuard</strong></a><a href="#privacy-info">Privacy</a><a href="#setup">Download</a><a href="{{PORTFOLIO}}" rel="noopener noreferrer" target="_blank">LKNZMZD <i data-icon="external"></i></a></footer>
+  <dialog id="install-dialog" aria-labelledby="launch-title">
+    <div class="split"><span class="web-tile"><i data-icon="lock"></i></span><button class="icon" aria-label="Close" id="dismiss"><i data-icon="close"></i></button></div>
+    <h2 id="launch-title">Open SubGuard in Chrome</h2>
+    <p id="launch-text"></p>
+    <div class="web-actions"><a class="cta" href="#setup">Installation steps</a><a id="sample-action" class="cta secondary" href="#demo">Try the demo</a></div>
+  </dialog>
+  <noscript><p>Enable JavaScript for the demo and launch buttons. The installation guide and ZIP download are available below.</p></noscript>
+</div>

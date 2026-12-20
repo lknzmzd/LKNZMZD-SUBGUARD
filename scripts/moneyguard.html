@@ -1,0 +1,44 @@
+
+<div class="mg-title"><div><h1>MoneyGuard</h1><p>Compare saved plans with the debits on your statement.</p></div><span id="savedCount"></span></div>
+<section class="panel" aria-labelledby="import-title">
+<div class="section-head"><div><h2 id="import-title">Import a bank statement</h2><p>Use a UTF-8 CSV or TSV with a header row. One account and currency only. Up to 2 MB / 10,000 rows. The sample statement uses fictional debits.</p></div><div class="controls"><button id="demo">Try sample statement</button><button id="clear" class="secondary">Clear data</button></div></div>
+<div class="settings"><label>Statement file<input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label><label>Delimiter<select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label></div>
+<p id="status" role="status" aria-live="polite">No data loaded.</p>
+<div id="mapping-panel" hidden>
+<h3>Confirm import format</h3><p>Column suggestions are guesses. Confirm the currency, date order and sign convention before reviewing the data.</p>
+<div class="settings">
+<label>Statement currency<select id="currency"><option value="">Select…</option><option>EUR</option><option>USD</option><option>GBP</option><option>PLN</option><option>AZN</option></select></label>
+<label>Date format<select id="dateFormat"><option value="">Select…</option><option value="ISO">YYYY-MM-DD</option><option value="DMY">DD.MM.YYYY / DD/MM/YYYY</option><option value="MDY">MM/DD/YYYY</option></select></label>
+<label>Decimal separator<select id="decimal"><option value="">Select…</option><option value=".">Period (12.50)</option><option value=",">Comma (12,50)</option></select></label>
+<label>Amount structure<select id="mode"><option value="signed">One signed amount</option><option value="split">Separate debit and credit</option></select></label>
+<label id="sign-label">Expense sign<select id="sign"><option value="">Select…</option><option value="negative">Negative expense</option><option value="positive">Positive expense</option></select></label>
+</div>
+<div class="settings" id="column-mapping">
+<label>Date column<select id="map-date"></select></label><label>Merchant / description<select id="map-merchant"></select></label>
+<label id="amount-label">Amount column<select id="map-amount"></select></label><label id="debit-label" hidden>Debit column<select id="map-debit"></select></label><label id="credit-label" hidden>Credit column<select id="map-credit"></select></label>
+<label>Currency column (optional)<select id="map-currency"></select></label>
+</div>
+<p class="hint">No thousands separators. If your export contains a currency column, map it to reject mixed currencies. Unmapped currency cannot be independently checked.</p>
+<button class="primary" id="preview">Validate &amp; preview</button>
+</div>
+</section>
+<section class="panel" id="review-panel" hidden>
+<div class="section-head"><div><h2>Review transactions</h2><p>Verify the signs, dates and suggested categories. Identical date, merchant and amount may still be legitimate separate purchases.</p></div><button class="primary" id="analyze">Analyze approved rows</button></div>
+<p id="quality" role="status" aria-live="polite"></p><ul id="errors" class="errors"></ul>
+<div class="controls"><label class="inline"><input id="duplicates-only" type="checkbox"> Duplicate candidates only</label><span id="review-count"></span></div>
+<div class="scroll"><table><thead><tr><th>Record</th><th>Date</th><th>Merchant</th><th>Signed amount</th><th>Suggested category</th><th>Duplicate review</th></tr></thead><tbody id="preview-rows"></tbody></table></div>
+<div class="pagination"><button id="prev" class="secondary">Previous</button><span id="page-info"></span><button id="next" class="secondary">Next</button></div>
+</section>
+<div id="results" hidden>
+<section class="panel" id="matchPanel" hidden><h2>SubGuard comparison</h2>
+<p>Possible matches use the same service name and statement currency. Only the latest approved debit is compared with the saved price. Plans never change statement totals.</p>
+<div class="scroll"><table><thead><tr><th>Service</th><th>Plan price</th><th>Debits</th><th>Latest debit</th><th>Comparison</th></tr></thead><tbody id="mgBody"></tbody></table></div></section>
+<div class="section-head result-title"><h2>Spending review</h2><p id="period"></p></div>
+<section class="metrics" aria-label="Summary"><article><p>Imported expenses</p><strong id="expenses">—</strong></article><article><p>Imported credits</p><strong id="income">—</strong></article><article><p>Recurring candidates</p><strong id="count">—</strong></article><article><p>Selected potential annual reduction</p><strong class="accent" id="savings">—</strong></article></section>
+<div class="insights">
+<section class="panel"><h2>Expense categories</h2><p>Suggested by merchant keywords; verify against your statement.</p><div class="scroll"><table><thead><tr><th>Category</th><th>Expenses</th><th>Share</th></tr></thead><tbody id="categories"></tbody></table></div></section>
+<section class="panel"><h2>Unusually high charges</h2><p>Latest debit ≥25% and ≥1 currency unit above median of at least three earlier debits. Not evidence of fraud.</p><div class="scroll"><table><thead><tr><th>Merchant</th><th>Date</th><th>Earlier median</th><th>Latest</th></tr></thead><tbody id="unusual"></tbody></table></div></section>
+</div>
+<section class="panel"><h2>Recurring payment candidates</h2><p>At least three regularly spaced debits from one merchant. Calendar estimates are not confirmed renewal dates. Select charges you may review for cancellation; annual savings are hypothetical.</p><div class="scroll"><table><thead><tr><th>Review</th><th>Merchant</th><th>Cadence</th><th>Typical amount</th><th>Next estimate</th><th>Annualized</th></tr></thead><tbody id="recurring"></tbody></table></div></section>
+</div>
+<footer>Clear data or reload to discard statement data from this tab. Saved plans stay in SubGuard. No bank credentials, automated payments, cancellations or financial advice. Transfers and refunds are not reconciled.</footer>

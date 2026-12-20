@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SubGuard · LKNZMZD</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="MODE">
+<!--ICONS-->
+<header class="topbar"><div class="wrap flex">
+  <div class="brand"><!--MARK--><strong>SubGuard</strong><small>LKNZMZD</small></div>
+  <nav class="full" aria-label="Workspace">
+    <button id="overview" aria-pressed="true"><i data-icon="grid"></i>Overview</button>
+    <button id="money" aria-pressed="false"><i data-icon="wallet"></i>MoneyGuard</button>
+  </nav>
+  <div class="right full"><span class="device"><i data-icon="lock"></i><span id="privacy">On this device</span></span>
+    <button class="icon" id="help" aria-label="How SubGuard works" title="How SubGuard works"><i data-icon="help"></i></button>
+  </div>
+  <button class="mini icon" id="open" title="Open dashboard" aria-label="Open dashboard"><i data-icon="external"></i></button>
+</div></header>
+<main class="wrap" id="workspace">
+  <div class="full heading flex"><div><h1>Subscriptions</h1><p id="subtitle"></p></div>
+    <div class="actions"><button id="paste"><i data-icon="scan"></i>Scan text</button>
+      <button id="add" class="primary"><i data-icon="plus"></i>Add plan</button></div>
+  </div>
+  <section class="summary">
+    <div class="total">
+      <!--WAVES-->
+      <div class="flex"><h2>Estimated monthly cost</h2><select id="group" aria-label="Estimate currency" hidden></select></div>
+      <strong id="monthly"></strong>
+      <p id="annual"></p>
+      <div class="costinfo"><i data-icon="info"></i><span id="estimate"></span></div>
+    </div>
+    <div class="mini scanbox">
+      <button id="scan" class="primary"><i data-icon="scan"></i>Scan current page</button>
+      <p>Read visible confirmation details on this tab.</p>
+      <div class="actions"><button id="miniPaste"><i data-icon="paste"></i>Paste text</button><button id="miniAdd"><i data-icon="plus"></i>Add plan</button></div>
+      <p class="warning" role="status" id="scanMessage"></p>
+    </div>
+    <div class="soon"><div class="flex"><h2><i data-icon="calendar"></i>Coming up</h2><span class="next" id="window"></span></div><div id="agenda"></div></div>
+  </section>
+  <div class="mini portal-row"><button class="mini link" id="seeAll">Manage subscriptions <i data-icon="right"></i></button><!--WEBSITE--></div>
+  <section class="plans full">
+    <div class="controlsbar flex">
+      <div class="filters" role="group" aria-label="Filter plans">
+        <button data-filter="all" aria-pressed="true">All plans <span id="allCount"></span></button>
+        <button data-filter="paid" aria-pressed="false">Active <span id="paidCount"></span></button>
+        <button data-filter="trial" aria-pressed="false">Free trials <span id="trialCount"></span></button>
+      </div>
+      <label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="Search plans" placeholder="Search plans"></label>
+    </div>
+    <div class="listhead planrow"><span>Service</span><span>Status</span><span>Recurring price</span><span>Next charge</span><span>Cancellation</span><span></span></div>
+    <div id="list"></div>
+  </section>
+  <footer class="full flex"><span id="footnote"></span><!--WEBSITE--><button id="reset" class="link" hidden><i data-icon="reset"></i>Reset demo</button></footer>
+</main>
+<section class="wrap" id="mg" hidden>
+  <!--MONEYGUARD-->
+</section>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="flex dialoghead"><h2 id="dialogTitle">Add plan</h2><button class="icon" id="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+  <section id="instructions" hidden>
+    <h3>Scan a confirmation</h3>
+    <p>On a subscription confirmation page, open the Chrome extension and select <b>Scan current page</b>. You can also paste one plan’s terms using <b>Scan text</b>.</p>
+    <p>Look for English or German labels, a recurring price and explicit dates. Review the merchant’s cutoff time and time zone. We never infer a deadline from a trial length or a renewal.</p>
+    <h3>Keep dates current</h3>
+    <p>The extension badge counts plans with dates from today through the next three days. Saved dates stay fixed until you edit them. A calendar download includes one event with a two-day alert request.</p>
+    <h3>Review spending locally</h3>
+    <p>MoneyGuard compares saved plans with the debits you approve. A name match is only a clue. Statement data stays in page memory. Clear it in MoneyGuard or reload.</p>
+    <p id="storageHint"></p>
+    <p>Removing a plan only stops local tracking. To cancel, visit the provider.</p>
+  </section>
+  <form id="reader" hidden>
+    <p>Paste one English or German confirmation. Leave out personal and payment details.</p>
+    <label>Confirmation text<textarea id="source" placeholder="Service: Cloud Studio&#10;Free trial ends 2027-01-28&#10;Then €9.99/month" rows="7" maxlength="24000" required></textarea></label>
+    <p role="status" id="parseError" class="warning"></p>
+    <div class="formactions"><button type="button" class="link" id="example">Use example</button><button class="primary"><i data-icon="scan"></i>Review details</button></div>
+  </form>
+  <form id="editor" hidden>
+    <p id="review"></p><p id="issues" class="warning"></p>
+    <div class="fields">
+      <label class="wide">Service name<input id="service" type="text" maxlength="70" required placeholder="e.g. Studio Plus" autocomplete="off"></label>
+      <label>Plan type<select id="kind"><option value="paid">Active</option><option value="trial">Free trial</option></select></label>
+      <label>Billing cycle<select id="cycle"><option value="">Unknown</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Yearly</option></select></label>
+      <label><span id="priceLabel">Recurring price</span><input id="price" type="text" inputmode="decimal" maxlength="10" placeholder="Unknown"></label>
+      <label>Currency<select id="unit"><option value="">Choose…</option><option>EUR</option><option>USD</option><option>GBP</option><option>PLN</option><option>AZN</option></select></label>
+      <label id="endLabel">Trial ends<input type="date" id="end" min="1900-01-01" max="2199-12-31"></label>
+      <label>Next charge<input type="date" id="charge" min="1900-01-01" max="2199-12-31"></label>
+      <label>Cancellation terms<select id="rule"><option value="by">Cancel by</option><option value="before">Cancel before</option></select></label>
+      <label>Cancellation date<input type="date" id="cancel" min="1900-01-01" max="2199-12-31"></label>
+    </div>
+    <div id="calendars"></div>
+    <p id="saveError" role="alert" class="warning"></p>
+    <div class="formactions"><button type="button" id="remove" class="danger link">Remove</button><button type="button" id="back" class="link">Back</button><button id="save" class="primary">Save plan</button></div>
+    <p id="removeNote" hidden>Remove this entry from SubGuard? Your subscription with the provider will continue.</p>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body></html>

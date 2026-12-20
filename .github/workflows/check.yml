@@ -1,0 +1,87 @@
+name: SubGuard checks and Cloudflare deployment
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: subguard-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run test:website
+      - run: npm run test:extension
+      - run: npx --yes wrangler@4.176.0 deploy --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subguard-${{ github.sha }}
+          path: |
+            dist/*-Chrome.zip
+            dist/*-Cloudflare.zip
+            dist/*-Website.html
+          if-no-files-found: error
+          retention-days: 14
+
+  production:
+    needs: verify
+    if: github.repository == 'lknzmzd/LKNZMZD-SUBGUARD' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check Cloudflare configuration
+        id: auth
+        env:
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -n "$CF_ACCOUNT" ] && [ -n "$CF_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Cloudflare deployment skipped. Configure Actions secrets or connect the Worker to GitHub in Cloudflare."
+            echo "### No deployment from Actions" >> "$GITHUB_STEP_SUMMARY"
+            echo "Cloudflare credentials are absent. If using Workers Builds, check that deployment in Cloudflare." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.auth.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.auth.outputs.ready == 'true'
+        with:
+          node-version: 24
+      - name: Build public assets and install the deployment client
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          npm run build
+          npm install --no-save --no-package-lock wrangler@4.176.0
+      - name: Publish lknzmzd-subguard
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          ./node_modules/.bin/wrangler deploy
+          echo "Published lknzmzd-subguard from commit $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"

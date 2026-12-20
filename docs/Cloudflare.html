@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>SubGuard 1.1.0 · Cloudflare deployment guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fc;color:#20213b;font:16px/1.58 system-ui,sans-serif}
+main{width:min(900px,100%);margin:38px auto;padding:0 20px}
+header{background:linear-gradient(112deg,#302275,#573dcc 78%,#705ae2);color:white;padding:34px 38px;border-radius:20px}
+header b,small{font-size:12px;letter-spacing:1.75px;font-weight:700}
+header b{color:#e4ddff}h1{font-size:clamp(28px,5vw,41px);line-height:1.13;letter-spacing:-.04em;margin:12px 0}
+header p{max-width:660px;color:#ece9ff;margin:8px 0 0}
+section{margin:18px 0;background:white;border-radius:17px;border:1px solid #e6e5f1;padding:26px 32px}
+h2{font-size:23px;margin:6px 0 16px;letter-spacing:-.03em;line-height:1.2}
+h3{font-size:17px;margin:22px 0 5px}
+p,li{color:#4b5069}p{margin:10px 0}strong{font-weight:650;color:#272945}
+a,small{color:#5841cf}a{font-weight:600;text-underline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 0}
+nav a,.button{border-radius:8px;padding:10px 14px;background:#eeebff;text-decoration:none;font-size:14px}
+.button{display:inline-block;background:#5d43d7;color:white;margin-top:8px}
+ol,ul{padding-left:23px}li{margin:10px 0;padding-left:4px}li::marker{font-weight:700;color:#5d43d7}
+code{font:14px/1.55 ui-monospace,Consolas,monospace;color:#392b76;background:#f0eefa;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#242343;color:#f1eeff;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;border-radius:11px;padding:15px 18px;font-size:14px;margin:10px 0;user-select:all}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:11px 9px;border-bottom:1px solid #e8e7f2;overflow-wrap:anywhere}th{width:31%;font-weight:600}td{color:#4b5069}
+aside{padding:14px 18px;background:#f4f2ff;color:#413676;border-radius:10px;margin-top:18px;font-size:15px}
+label{display:flex;gap:12px;margin:13px 0;align-items:flex-start;color:#444860}
+input{width:17px;height:17px;accent-color:#6044d9;margin-top:4px;flex-shrink:0}
+footer{padding:10px 5px 25px;color:#646984;font-size:14px}
+footer a{display:inline-block;margin:4px 8px 4px 0}
+@media(max-width:600px){main{margin:12px auto;padding:0 10px}section,header{padding:22px 16px}body{font-size:15px}th,td{font-size:14px;padding:8px 4px}table{table-layout:fixed}pre,code{font-size:13px}}
+@media print{body{background:white;font-size:10pt}nav,.button{display:none}header,section{padding:10px 0;border:none;margin:0}header,header b,header p,pre{color:#222;background:white}main{margin:0;padding:0}tr,li,label,aside,pre{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body><main>
+<header><b>LKNZMZD &nbsp; / &nbsp; SUBGUARD 1.1.0</b><h1>Deploy SubGuard on Cloudflare</h1><p>Publish the website, connect your domain and test the buttons that open the Chrome extension.</p></header>
+<nav><a href="#quick">Upload ZIP</a><a href="#git">GitHub updates</a><a href="#domain">Domain</a><a href="#verify">Launch checklist</a><a href="#fix">Troubleshooting</a></nav>
+<section>
+<small>BEFORE YOU START</small><h2>Choose how you want to publish</h2>
+<p>For a quick launch, upload the prepared ZIP to Pages. For regular GitHub updates, start with Workers Static Assets. Use a single deployment for the production hostname.</p>
+<table>
+<tr><th>Website ZIP</th><td><code>LKNZMZD-SubGuard-1.1.0-Cloudflare.zip</code> contains the public site, Chrome download, checksum, security headers and error page.</td></tr>
+<tr><th>Source ZIP</th><td>Use the extracted project for GitHub or local builds. Only <code>dist/site</code> belongs on the public web.</td></tr>
+<tr><th>Chrome ZIP</th><td>Extract this on your computer to install the extension. It is also available on the website.</td></tr>
+<tr><th>Website HTML</th><td>Open this standalone preview locally to try the sample workspace and download. It cannot launch private extension tools.</td></tr>
+</table>
+<aside><strong>Proposed address</strong> &nbsp; <code>https://subguard.lknzmzd.com</code><br>Confirm you control the domain and that the subdomain is free. The first-party connection depends on this exact HTTPS origin. A different domain requires a rebuild of both packages.</aside>
+<a class="button" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Open Cloudflare dashboard ↗</a>
+</section>
+<section id="quick"><small>OPTION A &nbsp; / &nbsp; NO BUILD REQUIRED</small><h2>Upload the website ZIP to Cloudflare Pages</h2>
+<ol>
+<li>Sign in to Cloudflare and open <strong>Workers &amp; Pages</strong>. Choose <strong>Create application</strong> and the <strong>Pages</strong> option. Select <strong>Get started</strong> and <strong>Drag and drop your files</strong>.</li>
+<li>Use <code>lknzmzd-subguard</code> as the project name if available. Upload the <strong>Cloudflare ZIP</strong>. Its root contains <code>index.html</code>. If the dashboard asks for a folder, extract that ZIP and select the folder containing the file.</li>
+<li>Choose <strong>Deploy site</strong>. Open the generated <code>pages.dev</code> URL. Check the demo, installation section and Chrome ZIP download. The private buttons show setup help until the custom domain is active.</li>
+<li>Continue to <a href="#domain">Connect the domain</a>. For future manual releases, open this Pages project and select <strong>Create a new deployment</strong>. Test a preview before uploading to production.</li>
+</ol>
+<aside>Pages Direct Upload projects cannot switch to Git integration in place. If automatic updates matter, use option B from the beginning. Keep the previous ZIP for rollback.</aside>
+</section>
+<section id="git"><small>OPTION B &nbsp; / &nbsp; AUTOMATIC UPDATES</small><h2>Connect GitHub to Workers Static Assets</h2>
+<ol>
+<li>Extract the source ZIP. Commit the extracted files to a dedicated GitHub repository, including <code>package.json</code>, <code>site.config.json</code>, <code>wrangler.jsonc</code> and the source folders. Keep the repository private if you wish. No bank statements, receipts, API tokens or private keys belong in it.</li>
+<li>From <strong>Workers &amp; Pages → Create application</strong>, choose <strong>GitHub</strong>. Select the repository and configure these settings.</li>
+</ol>
+<table>
+<tr><th>Worker name</th><td><code>lknzmzd-subguard</code> must match <code>name</code> in <code>wrangler.jsonc</code>.</td></tr>
+<tr><th>Root</th><td>Repository root if it contains <code>package.json</code>. Otherwise select the project folder.</td></tr>
+<tr><th>Branch</th><td><code>main</code> or your designated production branch</td></tr>
+<tr><th>Build command</th><td><code>npm test &amp;&amp; npm run build</code></td></tr>
+<tr><th>Deploy command</th><td><code>npx wrangler deploy</code></td></tr>
+<tr><th>Static directory</th><td><code>./dist/site</code> is configured in <code>wrangler.jsonc</code>. No server script, database or API key is required.</td></tr>
+<tr><th>Runtime</th><td>Use Node.js 22 or 24 for the build.</td></tr>
+</table>
+<p>Choose <strong>Save and Deploy</strong>. Test the resulting Worker address, then attach the production domain below. Subsequent production branch builds regenerate the site and Chrome ZIP together. Users with an unpacked extension must still update their local files.</p>
+<h3>Optional local command line</h3>
+<p>Run from the extracted source directory. The last line publishes to your Cloudflare account. Check the account, project name and hostname before running it.</p>
+<pre>npm test
+npm run build
+npx wrangler login
+npx wrangler deploy</pre>
+<p>For a local preview only, run <code>npx wrangler dev</code> after building. To use an existing Git-connected Pages project, choose no framework, build with <code>npm run build</code> and publish <code>dist/site</code>. Keep the Worker configuration out of the Pages project root if Cloudflare tries to use it as Pages configuration.</p>
+</section>
+<section id="domain"><small>PRODUCTION</small><h2>Connect the domain and your main website</h2>
+<p>Use only the instructions for your chosen service. Check any existing DNS record or routing first. Preserve existing sites and avoid replacing an occupied hostname.</p>
+<table>
+<tr><th>Pages</th><td>Open the project and choose <strong>Custom domains → Set up a custom domain</strong>. Enter <code>subguard.lknzmzd.com</code> and follow the DNS prompt. With external DNS, associate the hostname in Pages first, then add the CNAME to the assigned Pages host as directed.</td></tr>
+<tr><th>Workers</th><td>Use an active zone you control on Cloudflare. Open the Worker and choose <strong>Settings → Domains &amp; Routes → Add → Custom Domain</strong>. Enter <code>subguard.lknzmzd.com</code> and confirm. Resolve any conflict with existing records before proceeding.</td></tr>
+</table>
+<p>Wait for the hostname and HTTPS certificate to become active. Open the address directly. The extension expects the website at the root path.</p>
+<h3>Add a button to lknzmzd.xyz</h3>
+<p>Use this link in the main website’s existing navigation once the production domain works. The portfolio remains separate.</p>
+<pre>&lt;a href="https://subguard.lknzmzd.com/"&gt;SubGuard&lt;/a&gt;</pre>
+<p>For a direct link to the tools section, append <code>#tools</code>. Other public destinations are <code>#demo</code>, <code>#money-demo</code>, <code>#setup</code> and <code>#privacy-info</code>.</p>
+<h3>Use another hostname</h3>
+<p>Edit the <code>origin</code> field in <code>site.config.json</code> to an exact HTTPS hostname you control, without a trailing slash. Update the <code>portfolio</code> field if needed. Run <code>npm test</code> and <code>npm run build</code>. Redeploy the rebuilt site and replace the old Chrome installation files with those from the new Chrome ZIP. Adjust the main site link too. Never allow wildcard, shared preview or third-party hosts.</p>
+</section>
+<section id="verify"><small>ACCEPTANCE TESTS</small><h2>Verify the webpage buttons</h2>
+<p>Use fictional plan data when checking the release.</p>
+<label><input type="checkbox"><span>Test the website in a browser profile without SubGuard. <strong>Try live demo</strong> shows six sample plans. The MoneyGuard sample comparison includes matching and differing prices.</span></label>
+<label><input type="checkbox"><span>Choose <strong>Get SubGuard → Download Chrome ZIP</strong>. Confirm the ZIP opens with <code>manifest.json</code> in the root. A SHA-256 checksum is available by adding <code>.sha256</code> to the download URL.</span></label>
+<label><input type="checkbox"><span>For a new install, extract the Chrome ZIP, enter <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the extracted folder.</span></label>
+<label><input type="checkbox"><span>For an upgrade, keep the same Chrome profile and exact folder path. Back up the program folder, replace its contents and use <strong>Reload</strong>. Review the new site permission and verify existing plans. Removing the extension can erase local data.</span></label>
+<label><input type="checkbox"><span>Reload the production site. Check that it reads <strong>Extension connected</strong>. Click each tool and confirm it opens a new extension tab.</span></label>
+<table><tr><th>Dashboard</th><td>Local saved plans, separate from the sample workspace</td></tr>
+<tr><th>Scan text</th><td>Private paste form. Use the example and review the terms.</td></tr>
+<tr><th>Add a plan</th><td>Empty local plan editor</td></tr>
+<tr><th>MoneyGuard</th><td>Local CSV/TSV importer. Try the sample statement first.</td></tr></table>
+<label><input type="checkbox"><span>Open the popup or dashboard and use <strong>Website</strong> to return to the production site. To scan the visible content of a confirmation, open the extension on that confirmation tab.</span></label>
+<label><input type="checkbox"><span>Check the browser Network panel. The homepage, script, stylesheet and icon should use the same origin. Verify the security headers, ZIP response, HTTPS, mobile layout and missing-page response.</span></label>
+</section>
+<section id="fix"><small>OPERATIONS</small><h2>Fix common issues</h2>
+<table>
+<tr><th>Installation appears again</th><td>Use the exact HTTPS hostname and root path. Check v1.1.0, Chrome profile, extension site access and any outstanding permission prompt. Reload both the extension and the website. Preview URLs deliberately stay in demo mode.</td></tr>
+<tr><th>Missing styles or ZIP</th><td>Check that the public root includes <code>index.html</code>, <code>site.js</code>, <code>site.css</code> and <code>downloads/</code>. Publish the supplied ZIP or <code>dist/site</code> only. Verify the configuration does not inject third-party scripts or rewrite downloads.</td></tr>
+<tr><th>No saved plans</th><td>The web demo uses page memory only. Check the installed extension ID, folder and Chrome profile. The website has no backup or access to saved records.</td></tr>
+<tr><th>Rollback</th><td>Redeploy the prior working ZIP or revert the source change on your deployment branch. Keep the previous program folder backup and check storage compatibility before changing extension versions.</td></tr>
+</table>
+<p>The first-party launcher receives only one of four fixed action names. It cannot scan another tab, query saved plans, import a statement, cancel a service or open an arbitrary URL. The website can detect launcher availability. Cloudflare receives the usual HTTP request metadata.</p>
+</section>
+<footer>Official references<br>
+<a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Pages Direct Upload</a>
+<a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Pages domains</a>
+<a href="https://developers.cloudflare.com/workers/static-assets/get-started/">Workers Static Assets</a>
+<a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/">Workers Builds</a>
+<a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/">Worker domains</a>
+<a href="https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts">Chrome content scripts</a>
+</footer></main></body></html>

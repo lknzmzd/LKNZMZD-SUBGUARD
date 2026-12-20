@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SubGuard sample confirmation</title>
+<style>body{font:18px/1.5 system-ui;background:#f7f7fc;color:#20213c;margin:10vh auto;max-width:560px;padding:20px}main{background:white;border:1px solid #e6e5f3;border-radius:20px;padding:28px}small{color:#5841cf}h1{line-height:1.2;font-size:30px}</style>
+</head><body>
+<small>Fictional provider · Test confirmation</small>
+<main><h1>Your subscription is confirmed</h1>
+<p>Service: Orbit Pro</p>
+<p>Paid today: €0.00</p>
+<p>Free trial ends <span id="end"></span></p>
+<p>Then <strong>€14.99/month</strong></p>
+<p>Next payment: <span id="charge"></span></p>
+<p>Cancel before <span id="cancel"></span></p></main>
+<p>Open the SubGuard toolbar popup and select <b>Scan current page</b>. You can close the review without saving.</p>
+<script>
+for(const [field,offset] of [['end',4],['charge',4],['cancel',2]]){
+ const now=new Date()
+ document.getElementById(field).textContent=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+offset)).toISOString().slice(0,10)
+}
+</script></body></html>
