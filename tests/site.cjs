@@ -82,7 +82,18 @@ async function run(){
   await pg.click('#demo-strip a')
   await pg.click('.web-links [href="#privacy-info"]')
   await pg.waitForSelector('#privacy-info[open]')
+  // The destination is always in the DOM. Wait for the site's hashchange
+  // handler to run, so a pending navigation cannot close the next dialog.
+  await pg.evaluate(()=>{
+    window.setupNavigationDone=false
+    window.addEventListener('hashchange',function navigated(event){
+      if(new URL(event.newURL).hash!=='#setup')return
+      window.setupNavigationDone=true
+      window.removeEventListener('hashchange',navigated)
+    })
+  })
   await pg.click('.intro a[href="#setup"]')
+  await pg.waitForFunction(()=>window.setupNavigationDone)
   assert.ok(await pg.isVisible('#copy-address'))
   console.log('PASS  Cloudflare assets under CSP, setup, ZIP, fallback, 8 widths, MoneyGuard demo and privacy')
   await mockExtension()

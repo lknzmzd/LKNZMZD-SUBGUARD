@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
       - run: npm test
@@ -34,7 +34,7 @@ jobs:
       - run: npm run test:website
       - run: npm run test:extension
       - run: npx --yes wrangler@4.176.0 deploy --dry-run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: subguard-${{ github.sha }}
           path: |
@@ -64,11 +64,11 @@ jobs:
             echo "### No deployment from Actions" >> "$GITHUB_STEP_SUMMARY"
             echo "Cloudflare credentials are absent. If using Workers Builds, check that deployment in Cloudflare." >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         if: steps.auth.outputs.ready == 'true'
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         if: steps.auth.outputs.ready == 'true'
         with:
           node-version: 24
