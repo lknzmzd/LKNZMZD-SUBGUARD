@@ -30,9 +30,19 @@ const page=(offline=false)=>template.replace('<!--HOME-->',()=>home.replaceAll('
   .replace(' download="'+file+'"',offline?' download="'+file+'"':'')
   .replace('<link rel="stylesheet" href="app.css">',()=>offline?'<style>'+css+'</style>':'<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/site.css">')
   .replace('<!--JS-->',()=>offline?'<script type="module">\n'+js+'\n</script>':'<script type="module" src="/site.js"></script>')
-const files={'index.html':page(),'icon.png':readFileSync('chrome/icons/128.png'),'site.css':css,'site.js':js,
+const files={'index.html':lknzmzdPublicSeo(page()),'robots.txt':"User-agent: *\nAllow: /\nSitemap: https://subguard.lknzmzd.com/sitemap.xml\n",'sitemap.xml':"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://subguard.lknzmzd.com/</loc></url>\n</urlset>\n",'icon.png':readFileSync('chrome/icons/128.png'),'site.css':css,'site.js':js,
   '_headers':read('site/_headers'),'404.html':read('site/404.html'),[release]:chrome,[release+'.sha256']:digest}
 for(const [f,data] of Object.entries(files))write('site/'+f,data)
 write(prefix+'-Website.html',page(true))
 write(prefix+'-Cloudflare.zip',archive('dist/site',Object.keys(files)))
 console.log('Cloudflare website built in dist/site with Chrome ZIP and SHA-256 checksum.')
+
+
+// Public homepage metadata; never applied to demo, private, or workspace routes.
+function lknzmzdPublicSeo(html) {
+  const head = html.split(/<\/head>/i)[0];
+  const tags = [["name","author","Ilkin Azimzade"],["name","description","Track trial periods, subscription prices and upcoming renewals. A LKNZMZD project by Ilkin Azimzade."],["property","og:type","website"],["property","og:site_name","LKNZMZD"],["property","og:title","LKNZMZD SubGuard"],["property","og:description","Track trial periods, subscription prices and upcoming renewals. A LKNZMZD project by Ilkin Azimzade."],["property","og:url","https://subguard.lknzmzd.com/"],["name","twitter:card","summary"],["name","twitter:title","LKNZMZD SubGuard"],["name","twitter:description","Track trial periods, subscription prices and upcoming renewals. A LKNZMZD project by Ilkin Azimzade."]];
+  const additions = tags.filter(([key, name]) => !new RegExp('\\b' + key + '\\s*=\\s*["\\\']' + name + '["\\\']', 'i').test(head)).map(([key, name, value]) => '<meta ' + key + '="' + name + '" content="' + value + '">');
+  if (!/\brel\s*=\s*["']canonical["']/i.test(head)) additions.push("<link rel=\"canonical\" href=\"https://subguard.lknzmzd.com/\">");
+  return html.replace(/<\/head>/i, () => additions.join('\n') + '\n</head>');
+}
